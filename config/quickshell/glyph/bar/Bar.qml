@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Hyprland
 import Quickshell.Networking
+import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
 import Quickshell.Wayland
 import qs
@@ -253,7 +254,7 @@ PanelWindow {
             }
         }
     }
-    readonly property var parts: ({ layout: layoutC, wifi: wifiC, bluetooth: btC, sound: soundC, notes: notesC, battery: batC, mode: modeC, power: powerC, cat: catC })
+    readonly property var parts: ({ layout: layoutC, wifi: wifiC, bluetooth: btC, sound: soundC, notes: notesC, battery: batC, mode: modeC, power: powerC, cat: catC, tray: sniC })
     Component { id: layoutC; Lb { text: Sys.layout; px: 10 } }
     // the RunCat cat: the more cpu, the faster it runs (250 ms a frame idle, 50 at full load). cpu is polled while it's in the tray;
     // the Binding isn't in the delegate — a destroyed one doesn't restore the value. Grey as is, lost on white in the light theme — black there, like buds
@@ -267,6 +268,40 @@ PanelWindow {
             speed: 1 + 4 * SysStats.cpu
             layer.enabled: Theme.light
             layer.effect: MultiEffect { brightness: -1 }
+        }
+    }
+    // sni — the apps that put icons on the bus (ferdium, voxtype, …): each its own icon, left click — the app's own
+    // activate, right — its own menu (display, at the icon's place in the bar window). The empty part is quick, like the other parts
+    Component {
+        id: sniC
+        Pile {
+            Repeater {
+                model: SystemTray.items
+                delegate: Item {
+                    required property var modelData
+                    width: 20
+                    height: 20
+                    visible: icon.status === Image.Ready
+                    Image {
+                        id: icon
+                        anchors.centerIn: parent
+                        width: 18
+                        height: 18
+                        fillMode: Image.PreserveAspectFit
+                        source: modelData.icon
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: e => {
+                            if (e.button === Qt.RightButton) {
+                                const p = parent.mapToItem(pill, 0, parent.height)
+                                modelData.display(root, p.x + pill.x, p.y + pill.y)
+                            } else
+                                modelData.activate()
+                        }
+                    }
+                }
+            }
         }
     }
     Binding { target: SysStats; property: "cat"; value: Theme.state.bar.includes("cat") }
