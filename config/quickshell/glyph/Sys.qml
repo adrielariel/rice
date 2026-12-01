@@ -107,7 +107,8 @@ Singleton {
     function recArgs() {
         const st = Theme.state;
         const a = ["", "default_output", "default_input", "default_output|default_input"][st.recAudio];
-        return `-f ${st.recFps} -q ${["medium", "high", "very_high", "ultra"][st.recQuality]} -cursor ${st.recCursor ? "yes" : "no"}` + (a ? ` -a "${a}"` : "");
+        // h264 — gsr's only cpu-fallbackable codec; on intel the gpu encoder is absent, so -fallback-cpu-encoding lands on libx264
+        return `-k h264 -fallback-cpu-encoding yes -f ${st.recFps} -q ${["medium", "high", "very_high", "ultra"][st.recQuality]} -cursor ${st.recCursor ? "yes" : "no"}` + (a ? ` -a "${a}"` : "");
     }
     // the second time — stop. Region — slurp; selection cancelled — gsr doesn't start, polling fixes rec.
     // area: 0 screen, 1 region, left out: the setting. Every record bind comes here, so the sound setting always applies
