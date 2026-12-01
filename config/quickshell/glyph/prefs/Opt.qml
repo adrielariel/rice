@@ -47,6 +47,8 @@ FocusScope {
         spacing: 6
         Text {
             text: root.title
+            width: parent.width
+            elide: Text.ElideRight
             textFormat: Text.PlainText
             font { family: Theme.ui; pixelSize: 21 }
             color: root.lit ? Theme.fg : Qt.lighter(Theme.grey, 1.25)

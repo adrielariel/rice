@@ -91,7 +91,7 @@ Item {
     Behavior on opacity { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
     Behavior on lift { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
 
-    Lb { x: 380; y: 120 + root.lift; text: root.caption }
+    Lb { x: 380; y: 120 + root.lift; width: 700; elide: Text.ElideRight; text: root.caption }
     Item {
         x: 340 // 40 px of room left of the rows for the focus bar
         y: 150 + root.lift
@@ -114,7 +114,7 @@ Item {
         width: 740
         spacing: 18
         Num { visible: !!text; text: root.shown?.value ?? ""; font.pixelSize: 72; color: Theme.fg }
-        Lb { text: root.shown?.title ?? ""; px: 14; color: Theme.fg }
+        Lb { width: 700; elide: Text.ElideRight; text: root.shown?.title ?? ""; px: 14; color: Theme.fg }
         Text {
             width: 560
             text: root.shown?.about ?? ""
