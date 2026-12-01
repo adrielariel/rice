@@ -1,3 +1,5 @@
+//@ pragma UseQApplication
+// the sni tray's right-click menus (DBusMenu) render through a QMenu, which needs QApplication mode
 //@ pragma IconTheme Rice
 // our own icon theme, not qtengine's: if it didn't load Qt looks only in hicolor, and kcalc and the like get empty circles (#11)
 import QtQuick

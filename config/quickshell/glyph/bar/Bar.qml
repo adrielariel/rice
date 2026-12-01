@@ -233,7 +233,7 @@ PanelWindow {
             }
 
             // the tray — Theme.state.bar in order (settings, the BAR section). Layout, network, bluetooth, sound (wheel — volume),
-            // notifications, battery, the running cat: a click opens quick settings. Power mode and power — their own clicks
+            // notifications, battery, the running cat: a click opens quick settings. Tray icons, power mode and power — their own clicks
             Pile {
                 x: root.vert ? (parent.width - width) / 2 : parent.width - width - 22
                 y: root.vert ? parent.height - height - 22 : (parent.height - height) / 2
@@ -244,7 +244,7 @@ PanelWindow {
                     Loader {
                         id: part
                         required property string modelData
-                        readonly property bool quick: modelData !== "mode" && modelData !== "power"
+                        readonly property bool quick: modelData !== "mode" && modelData !== "power" && modelData !== "tray"
                         sourceComponent: root.parts[modelData] ?? null
                         visible: !!sourceComponent && (modelData !== "battery" || root.bat.isLaptopBattery)
                         TapHandler { enabled: part.quick; onTapped: root.trayClicked() }
@@ -271,7 +271,7 @@ PanelWindow {
         }
     }
     // sni — the apps that put icons on the bus (ferdium, voxtype, …): each its own icon, left click — the app's own
-    // activate, right — its own menu (display, at the icon's place in the bar window). The empty part is quick, like the other parts
+    // activate, right — its own menu (display, at the icon's place in the bar window). The icons take the clicks themselves
     Component {
         id: sniC
         Pile {
@@ -292,6 +292,7 @@ PanelWindow {
                     }
                     MouseArea {
                         anchors.fill: parent
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
                         onClicked: e => {
                             if (e.button === Qt.RightButton) {
                                 const p = parent.mapToItem(pill, 0, parent.height)
