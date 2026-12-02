@@ -32,7 +32,7 @@ PanelWindow {
     implicitHeight: Math.ceil(78 * Theme.s) // on top
     // auto-hide, experimental, for OLEDs (burn-in): Theme.state.barHide lists the screens. Hidden: no exclusive zone, input only on a 2 px strip at the
     // edge. Rest there and the pill slides in over the windows; leave it and it slides back out. From Isaqdn03/glyph-rice
-    // barHideBusy: hide only while this monitor's workspace has windows (from malievo, Nebelung-cloud/glyph-rice#32)
+    // barHideBusy: hide only while this monitor's workspace has windows (from malievo, upstream rice#32)
     readonly property bool autoHide: Theme.state.barHide.includes(screen?.name ?? "")
         && (!Theme.state.barHideBusy || Hyprland.toplevels.values.some(t => t.workspace?.id === active))
     property bool hov: false

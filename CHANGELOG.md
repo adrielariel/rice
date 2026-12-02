@@ -113,7 +113,7 @@ The newest changes come first. To get them, press **update everything** in Syste
 ### Login screens
 
 - System → About shows your login screen, and **change login screen** opens a menu to pick another.
-- New: the **Dial greeter**. Nebelung's camera dial and tachometer, ported from the SDDM theme to greetd, so that look no longer needs SDDM.
+- New: the **Dial greeter**. The original's camera dial and tachometer, ported from the SDDM theme to greetd, so that look no longer needs SDDM.
 - The existing greeter is now called the **Lock greeter**, after the lock screen look it shares.
 - Switch at any time with `install.sh --lock-greeter` or `install.sh --dial-greeter`.
 

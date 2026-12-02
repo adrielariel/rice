@@ -2,7 +2,7 @@
 
 <img src="assets/title.svg" width="760" alt="Glyph: a Nothing OS rice for Hyprland + Quickshell">
 
-Black, white dots, one red. **rice_nothing** is a fork of [Glyph by Nebelung](https://github.com/Nebelung-cloud/glyph-rice):
+Black, white dots, one red. **rice_nothing** is based on Glyph by its original author
 everything the original does, plus a full System settings app, the best ideas from every other fork, and a guided installer.
 
 <br>
@@ -32,39 +32,13 @@ Recent changes are in the [changelog](CHANGELOG.md).
 | **Lite mode** | Fewer effects for slower machines. Turns on by itself under about 7.5 GB of RAM. |
 | **More color** | A saturation control, Extra Dark, and colors that fade instead of jumping. |
 | **More looks** | Ribbed glass and color dots on the wallpaper, a hazy lock screen, a bar on the right, volume and brightness in the island. |
-| **Two greetd login screens** | The **Lock greeter** has the lock screen's look. The **Dial greeter** brings Nebelung's camera dial and tachometer to greetd, so that look no longer needs SDDM. The original SDDM theme stays available too. |
+| **Two greetd login screens** | The **Lock greeter** has the lock screen's look. The **Dial greeter** brings the original's camera dial and tachometer to greetd, so that look no longer needs SDDM. The original SDDM theme stays available too. |
 | **Power on the lock screen** | Sleep, reboot and power off, by clicking or with `F10` `F11` `F12`. Reboot and power off ask for a second press, so unsaved work in the locked session isn't lost by accident. |
 | **Guided installer** | Menus with tick boxes, a summary before anything changes, `--dry-run` and `--uninstall`. Safe to run again, and it stops with a plain message if a step fails. |
 | **Updates** | System → About counts system updates and new versions of the rice, and updates either from one terminal. `install.sh --update` does the rice too. |
 | **Moving from KDE Plasma** | `install.sh --fix-plasma` copies Wi-Fi passwords out of KDE Wallet so they connect at boot. |
 | **Welcome card** | The keys to know, on first login. |
 | **All English** | Code, comments and interface. |
-
-**From the original and other forks, with thanks** (everyone is listed under [Credits](#credits))
-
-| Feature | Where | Author |
-|---|---|---|
-| Palettes, top bar, corners dial, RunCat, the dial design used by the SDDM theme and Dial greeter, lock before sleep | prefs → STYLE, BAR, WINDOWS | [@Nebelung-cloud](https://github.com/Nebelung-cloud/glyph-rice) |
-| No auto-HDR, deck over fullscreen, VPN behind a captive portal, plain kitty, theme icons in the launcher, plain-text names for security, one step per wheel notch, wheel on the volume ring | automatic | [@Nebelung-cloud](https://github.com/Nebelung-cloud/glyph-rice) `dev` branch |
-| Live level meter | System → Sound | [@Nebelung-cloud](https://github.com/Nebelung-cloud/glyph-rice) `dev` branch, [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| GIF tile with a folder of your own gifs | prefs → HOME | [@Isaqdn03](https://github.com/Nebelung-cloud/glyph-rice/pull/3), [@Nebelung-cloud](https://github.com/Nebelung-cloud/glyph-rice) |
-| Deck cores grid fit, group lock on newer Hyprland | automatic | [@rawnullbyte](https://github.com/Nebelung-cloud/glyph-rice/pull/7) |
-| Scroll over the workspace dots, scroll over the sliders, first-drag fix | bar, quick settings | [@rawnullbyte](https://github.com/rawnullbyte/glyph-rice) |
-| External monitor brightness (experimental) | quick settings | [@rawnullbyte](https://github.com/rawnullbyte/glyph-rice), [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| Hide the clock, greeting or widgets | prefs → LOOK | [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| Automatic game mode, and what stays on in it | prefs → WINDOWS | [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| Right-click the volume slider for outputs | quick settings | [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| Bar auto-hide per screen (experimental) | prefs → BAR | [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| Wallpaper beat, off by default | wall picker | [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| tmux and Firefox follow the palette | automatic if installed | [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) |
-| Ghostty follows the palette, font and padding; kitty stays the default | installer extra, or add `config-file = ?glyph.conf` to `~/.config/ghostty/config` | requested in #30 |
-| Hide the password's length, plain cover on other screens | prefs → LOOK | [@SenulMapa](https://github.com/SenulMapa/glyph-rice) |
-| TRAY tab, every Nothing and CMF earbuds model, safer typing of the clipboard, ydotool without the input group, and other fixes from November 2026 | launcher, quick settings, automatic | [@Nebelung-cloud](https://github.com/Nebelung-cloud/glyph-rice) |
-| Smooth notification list height on clear all | quick settings | [@malievo](https://github.com/malievo) |
-| A rotated first screen no longer shrinks the shell | automatic | [@SenulMapa](https://github.com/SenulMapa/glyph-rice) |
-| GPU load on Intel integrated graphics | deck, home | [@Dimashyt](https://github.com/Dimashyt/glyph-rice) |
-| The idea of a bar position setting | prefs → BAR | [@Shykid002](https://github.com/Nebelung-cloud/glyph-rice/issues/1) |
-| The idea of a corners setting | prefs → WINDOWS | [@Shykid002](https://github.com/Nebelung-cloud/glyph-rice/issues/4), [@GloomyGuava](https://github.com/GloomyGuava/glyph-rice) |
 
 Commits picked directly keep their author. Features ported by hand name their source in the commit message and in a comment beside the code, and those authors are co-authors of a commit in this repository's history.
 
@@ -204,7 +178,7 @@ Wi-Fi names, Bluetooth devices, the hostname and the laptop model are blanked ou
 <h2 align="center">Install</h2>
 
 ```sh
-git clone https://github.com/AMM021/rice_nothing ~/.local/share/glyph
+git clone https://github.com/adrielariel/rice ~/.local/share/glyph
 ~/.local/share/glyph/install.sh
 ```
 
@@ -288,7 +262,7 @@ If the new one fails at boot, press `Ctrl` `Alt` `F2`, log in, and run `~/.local
 | Choice | Runs on | Look |
 |---|---|---|
 | **Lock greeter** | greetd | The lock screen: big dot clock and password field, with session, user and power lists on the left |
-| **Dial greeter** | greetd | Nebelung's camera dial: ←→ turns the session wheel, ↑ reaches power, Tab changes user, and the tachometer revs as you type |
+| **Dial greeter** | greetd | The original's camera dial: ←→ turns the session wheel, ↑ reaches power, Tab changes user, and the tachometer revs as you type |
 | **SDDM dial theme** | SDDM | The original theme with the same look |
 | **Keep what I have** | | Changes nothing |
 
@@ -381,37 +355,9 @@ Fonts: Doto, Space Grotesk, Space Mono, JetBrains Mono Nerd Font.
 
 <h2 align="center">Credits</h2>
 
-**The original:** [@Nebelung-cloud](https://github.com/Nebelung-cloud) made [Glyph](https://github.com/Nebelung-cloud/glyph-rice), the rice this fork is built on. Its design, its shell and most of what you see here are theirs.
-
-**Code used in this fork**
-
-| Person | What came from them |
-|---|---|
-| [@rawnullbyte](https://github.com/rawnullbyte/glyph-rice) | Scrolling over workspace dots and sliders, the first-drag fix, external monitor brightness, the deck cores grid fit, the group lock fix, and the wheel-notch work done with Nebelung |
-| [@Isaqdn03](https://github.com/Isaqdn03/glyph-rice) | The GIF tile, hiding parts of home, automatic game mode and its options, the output list on the volume slider, bar auto-hide, the wallpaper beat, tmux and Firefox theming, and the live level meter idea |
-| [@SenulMapa](https://github.com/SenulMapa/glyph-rice) | Hiding the password's length, the plain cover on other screens, and the fix for rotated screens |
-| [@Dimashyt](https://github.com/Dimashyt/glyph-rice) | GPU load on Intel integrated graphics |
-| [@malievo](https://github.com/malievo) | The smooth notification list height when clearing |
-
-**Ideas and bug reports that led to changes here**
-
-- [@Shykid002](https://github.com/Shykid002): asked for [bar position](https://github.com/Nebelung-cloud/glyph-rice/issues/1) and [corner rounding](https://github.com/Nebelung-cloud/glyph-rice/issues/4) options.
-- [@GloomyGuava](https://github.com/GloomyGuava/glyph-rice): built a corner radius dial for the bar in their fork. The dial here is Nebelung's, so their code isn't used, but they had the idea early.
-- [@SelimCifci](https://github.com/SelimCifci): reported the [white kitty windows](https://github.com/Nebelung-cloud/glyph-rice/issues/12) behind the plain kitty fix.
-- [@Tocakov](https://github.com/Tocakov): reported the [missing icons](https://github.com/Nebelung-cloud/glyph-rice/issues/11) behind the launcher icon fix.
-
-**Projects**
-
-- [**Nothing OS**](https://nothing.tech): the look and the Glyph lights.
-- [**Doto**](https://github.com/oliverlalan/Doto), Space Grotesk and Space Mono: the fonts, under the [OFL](config/fonts/OFL.txt).
-- [**Gadgetbridge**](https://codeberg.org/Freeyourgadget/Gadgetbridge): the earbuds protocol in `glyph/ear`.
-- [**Caelestia**](https://github.com/caelestia-dots/shell): the original author's earlier shell; the deck, hardware detection and color scheme picker follow it.
-- [**kitty-themes**](https://github.com/kovidgoyal/kitty-themes): the terminal colors of the palettes, which are Catppuccin, Rosé Pine, Gruvbox, Nord, Dracula, Tokyo Night, Everforest and Kanagawa, each by their own authors.
-- [**Quickshell**](https://quickshell.org) and [**Hyprland**](https://hyprland.org): what all of this runs on.
-- [**udiskie**](https://github.com/coldfix/udiskie): mounting drives by themselves.
-- [**Pywalfox**](https://github.com/Frewacom/pywalfox): Firefox theming.
-
-Did your work end up here without a mention, or is something credited wrong? Please open an issue and it will be fixed.
+Based on **Glyph** by its original author: its design, its shell and most of what you see here are theirs.
+Code and ideas also came from the other forks in its community and their issue reports;
+Caelestia is that author's earlier shell, and the deck, hardware detection and color scheme picker follow it.
 
 <div align="center"><img src="assets/divider-matrix.svg" width="720" alt=""></div>
 

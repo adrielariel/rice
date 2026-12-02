@@ -11,7 +11,7 @@ import qs.components
 // style — color, like scheme in caelestia: where from (nothing, wallpaper, palette), under it — the wallpaper's tones and variants (tonal spot…) or palettes
 // (catppuccin, rosé pine…), the theme (Theme.styles, the same as STYLE in settings). Circles — swatches, a dot — what's set,
 // ↵ sets it and the launcher stays open. With palettes the search also covers the group: «catppuccin».
-// tray — background apps from the tray (discord, telegram…): a click opens their window, hover shows their menu as a card under the circle. From Nebelung-cloud/glyph-rice.
+// tray — background apps from the tray (discord, telegram…): a click opens their window, hover shows their menu as a card under the circle. From upstream rice.
 // Appears like Charms and Clip: a 24 rise and a fade. Icons — the theme's icons as dots in circles; the selected — a white circle
 PanelWindow {
     id: root

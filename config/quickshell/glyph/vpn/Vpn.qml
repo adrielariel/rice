@@ -106,7 +106,7 @@ PanelWindow {
     // No tunnel, nothing to protect: the sign-in page opens at once. All of this once per network: None and Full reset seen.
     // The tunnel was dropped for a portal: bring it back when the network lets us through. The flag lives in glyph.json: verge remembers being turned off,
     // so after a reboot in the middle of a portal the tunnel would stay off for good. Bring it back once verge's menu is up (live and flip() are real).
-    // From Nebelung-cloud/glyph-rice
+    // From upstream rice
     readonly property bool portal: Theme.state.vpnPortal
     readonly property bool ready: child(tray, "System Proxy") !== null
     onReadyChanged: wall()

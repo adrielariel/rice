@@ -130,7 +130,7 @@ Singleton {
     // right after connecting the channel isn't ready yet — ask every 2 s until they answer. ponytail: a non-Nothing device with a similar
     // name will keep being polled while connected
     Timer { interval: 2000; repeat: true; running: !!root.buds && !root.ear; onTriggered: root.earRun([]) }
-    // modes per model, as in BudsLink (deviceConfigs). Models not listed get the full set: the other Ear, CMF and Headphone have it. From Nebelung-cloud/glyph-rice
+    // modes per model, as in BudsLink (deviceConfigs). Models not listed get the full set: the other Ear, CMF and Headphone have it. From upstream rice
     readonly property var ancModes: {
         const n = buds?.name ?? "";
         if (/ear \((open|stick)\)$/i.test(n)) return [];
@@ -157,7 +157,7 @@ Singleton {
     // BlueZ drops the connections first and only then powers the adapter off (Connected:false 40–90 ms before Powered:false), so
     // a snapshot taken at switch-off is empty. So the connected list is written with a delay: switching off cancels it, and
     // btResume keeps what was there before. Disconnected by hand or buds put in the case: the list takes that half a second later.
-    // From Nebelung-cloud/glyph-rice ----
+    // From upstream rice ----
     readonly property var btOn: Bluetooth.devices.values.filter(d => d.connected).map(d => d.address)
     property var btResume: []
     onBtOnChanged: btKeep.restart()

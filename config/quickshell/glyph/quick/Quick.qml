@@ -578,7 +578,7 @@ PanelWindow {
             onReleased: root.pin()
             onWheel: e => {
                 // the wheel holds no implicit grab — pin is safe here. Direction follows the fingers, as Qt's Slider does: natural
-                // scroll (inverted) is undone, right and away mean more (from Nebelung-cloud/glyph-rice)
+                // scroll (inverted) is undone, right and away mean more (from upstream rice)
                 root.pin();
                 const dir = e.inverted ? -1 : 1, a = dir * (e.angleDelta.y || -e.angleDelta.x);
                 wacc += a ? a / 120 * 0.05 : dir * (e.pixelDelta.y || -e.pixelDelta.x) * 0.001;

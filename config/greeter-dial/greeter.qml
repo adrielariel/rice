@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Greetd
 
-// the Dial greeter: Nebelung's SDDM login (config/sddm/glyph) on greetd, so Hyprland needs no SDDM. A disc, like a camera's mode wheel, with a tachometer of
+// the Dial greeter: the original's SDDM login (config/sddm/glyph) on greetd, so Hyprland needs no SDDM. A disc, like a camera's mode wheel, with a tachometer of
 // glyphs inside. The center sits on the bottom edge of the screen: the upper half shows, the scale is a speedometer's semicircle.
 // Start — staged power-on, like a car's dashboard: a red dot, the knurl goes round, the glyphs to the stop and the needle
 // there and back (a self-test), then the clock and sessions. On the left behind the knurl — a log of the steps.

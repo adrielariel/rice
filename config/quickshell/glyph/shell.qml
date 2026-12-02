@@ -59,7 +59,7 @@ ShellRoot {
     Lazy { id: charms; component: Charms {} }
     Lazy { id: walls; component: Walls {} }
     readonly property bool gaming: Game.on // a singleton only lives once something touches it
-    // a panel opened from the bar keeps an auto-hidden bar out; keyboard ones (Super+A, Super+Space) don't. From Nebelung-cloud/glyph-rice#32
+    // a panel opened from the bar keeps an auto-hidden bar out; keyboard ones (Super+A, Super+Space) don't. From upstream rice#32
     property bool barMenuHeld: false
     readonly property bool anyMenu: launcher.shown || quick.open || !!power.item?.visible || !!cal.item?.open
     onAnyMenuChanged: if (!anyMenu) barMenuHeld = false

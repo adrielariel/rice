@@ -114,7 +114,7 @@ PanelWindow {
     // screen-sized copies. One bash checks the fresh ones without a single process per file; missing or older than the original — magick, three
     // at a time (an 8k png eats hundreds of MB). A finished one — as a line on stdout. We write to a temp file and move it: an interrupted magick
     // won't leave a broken copy newer than the original. The format goes by the extension: a «png» with PostScript or svg inside won't reach
-    // ghostscript, it fails instead (from Nebelung-cloud/glyph-rice)
+    // ghostscript, it fails instead (from upstream rice)
     Process {
         id: scan
         command: ["bash", "-c", `shopt -s nullglob nocaseglob; mkdir -p "$2"; todo=()

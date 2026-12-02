@@ -20,7 +20,7 @@ Sheet {
 
     // a live level, only while the page is on screen: no node — no capture stream. Peak is ∛amplitude, so −60…0 dB → 1 + log10(peak). It jumps
     // up and falls back slowly on the timer so a word stays readable: in silence peak sits at 0 and peakChanged never fires.
-    // From Nebelung-cloud/glyph-rice dev (prefs/Audio.qml)
+    // From upstream rice dev (prefs/Audio.qml)
     component Meter: Row {
         id: meter
         property var node

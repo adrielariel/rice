@@ -1,7 +1,7 @@
 # rice_nothing (glyph rice) — study notes
 
 - Written: 2026-11-30
-- Repo: `/home/adriel/.local/share/glyph` — Nothing-OS-styled rice for Hyprland + Quickshell; GPL-3.0 fork of Nebelung-cloud/glyph-rice; remote `github.com/AMM021/rice_nothing`.
+- Repo: `/home/adriel/.local/share/glyph` — Nothing-OS-styled rice for Hyprland + Quickshell; GPL-3.0 fork of Glyph (by its original author); remote `github.com/adrielariel/rice`.
 - Branch studied: `bar-sni-tray` (HEAD `49c403b`); `main` and `origin` fetched and compared (`git fetch --prune`, nothing new on the remote).
 - This file is untracked personal notes. `install.sh --update` stops only on edits to *tracked* files, so it does not affect updates.
 - Source: direct reads of the working tree + three read-only research passes (Hyprland/installer, Quickshell shell, login screens); their full digests are Appendices A–C.
@@ -99,7 +99,7 @@ flowchart TB
 
 - **Lock greeter** (`config/greeter/`): greetd + `cage -s -- qs` as user `greeter`. The installer **copies your whole installed glyph** into `/var/lib/greetd/shell` and **sed-builds `lock/LockView.qml` from your `lock/LockSurface.qml`** — a 5-marker grep exits 1 if the lock screen's shape changed upstream (`config/greeter/install.sh:31-33`). Auth goes through Quickshell's `Services.Greetd` (greetd does PAM; faillock wording surfaces in the pill). F10/F11/F12 = suspend/reboot/poweroff; the session launches wrapped in `systemd-cat -t glyph-session`.
 - **Dial greeter** (`config/greeter-dial/`): a 619-line standalone verbatim port of the SDDM dial — session disc (22° per entry, spring), a 32-capsule tachometer that revs 1/32 per typed letter and trembles at the 0.94 "redline" while PAM is busy, a 4-step boot self-test with queued login, Caps/Num dots polled from `/sys/class/leds`.
-- **SDDM theme** (`config/sddm/glyph/`): the original Nebelung dial under SDDM 0.21+; **copied** (not linked) to `/usr/share/sddm/themes/glyph`, enabled by `/etc/sddm.conf.d/zz-glyph.conf` (empty `[General] InputMethod=` kills the fullscreen virtual keyboard). Data/auth come from SDDM daemon models (`sessionModel`, `sddm.login`, `sddm.canSuspend…`) — and it is **not refreshed by `--update`** (manual `--sddm`).
+- **SDDM theme** (`config/sddm/glyph/`): the original author's dial under SDDM 0.21+; **copied** (not linked) to `/usr/share/sddm/themes/glyph`, enabled by `/etc/sddm.conf.d/zz-glyph.conf` (empty `[General] InputMethod=` kills the fullscreen virtual keyboard). Data/auth come from SDDM daemon models (`sessionModel`, `sddm.login`, `sddm.canSuspend…`) — and it is **not refreshed by `--update`** (manual `--sddm`).
 
 ### 4.5 Terminal and fonts
 
@@ -419,7 +419,7 @@ All are `Lazy` singletons that open a `PanelWindow`/`FullScreenWindow` with **ex
 
 # Login screens digest: `config/greeter/`, `config/greeter-dial/`, `config/sddm/`
 
-Big picture: three login screens on two backends. The Lock and Dial greeters are **greetd + cage + Quickshell** (no SDDM); the SDDM theme is the original Nebelung design running under SDDM 0.21+ (Qt6). All three are black/white/one-red (#D71921), and the Dial greeter is a verbatim port of the SDDM theme's dial onto greetd (dial greeter header comment `config/greeter-dial/greeter.qml:6`; git `8a74a04`). The two greetd greeters share **no code files** with each other — they only duplicate two shell one-liners (session/user listing).
+Big picture: three login screens on two backends. The Lock and Dial greeters are **greetd + cage + Quickshell** (no SDDM); the SDDM theme is the original design running under SDDM 0.21+ (Qt6). All three are black/white/one-red (#D71921), and the Dial greeter is a verbatim port of the SDDM theme's dial onto greetd (dial greeter header comment `config/greeter-dial/greeter.qml:6`; git `8a74a04`). The two greetd greeters share **no code files** with each other — they only duplicate two shell one-liners (session/user listing).
 
 ---
 

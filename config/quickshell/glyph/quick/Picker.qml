@@ -25,7 +25,7 @@ Rectangle {
     property var ask: null // the network that needs a password
     // trust comes once pairing succeeded, not before: BlueZ lets a trusted device connect in without asking, and a cancelled
     // pairing with a stranger's «headphones» would leave it trusted. A trusted device reconnects by itself (buds out of the case).
-    // From Nebelung-cloud/glyph-rice
+    // From upstream rice
     property var pend: null
     property var pairNext: null
     property bool pairPairable: false

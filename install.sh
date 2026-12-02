@@ -265,7 +265,7 @@ pick_login() {
     local dm; dm=$(current_dm)
     pick "Login screen?" "$LOGIN" \
         "greeter|Lock greeter|Looks like the lock screen: big dot clock, password field. Through greetd. Recommended." \
-        "dial|Dial greeter|A camera dial and tachometer that revs as you type, by Nebelung. Through greetd, no SDDM." \
+        "dial|Dial greeter|A camera dial and tachometer that revs as you type, from the original's SDDM theme. Through greetd, no SDDM." \
         "sddm|SDDM dial theme|The same dial as the original SDDM theme. Installs SDDM, which the Dial greeter avoids." \
         "keep|Keep what I have|${dm:-No display manager}: nothing changes."
     LOGIN=$PICKED
@@ -489,7 +489,7 @@ sddm_theme() { # login theme. A copy, not a link: the sddm user can't read a pri
     # rm: files removed from the repo don't linger in the theme; chmod: under umask 077 the copy would come out 600 and sddm couldn't read it
     run sudo rm -rf /usr/share/sddm/themes/glyph
     # not -L: root doesn't follow links in the theme, where one to /etc/shadow would become a copy anyone can read after chmod.
-    # The theme's one link of its own, fonts → config/fonts, is replaced by the fonts themselves. From Nebelung-cloud/glyph-rice
+    # The theme's one link of its own, fonts → config/fonts, is replaced by the fonts themselves. From the original rice
     run sudo cp -rT "$DOTS/config/sddm/glyph" /usr/share/sddm/themes/glyph
     run sudo rm /usr/share/sddm/themes/glyph/fonts
     run sudo cp -rT "$DOTS/config/fonts" /usr/share/sddm/themes/glyph/fonts
@@ -571,7 +571,7 @@ EOF
 }
 
 uinput_rule() { # ydotool writes to /dev/uinput. Access goes to whoever sits at the machine (uaccess, like steam-devices), not the input
-    # group: that one reads /dev/input/event*, so any of your programs could see every key pressed, passwords too. From Nebelung-cloud/glyph-rice
+    # group: that one reads /dev/input/event*, so any of your programs could see every key pressed, passwords too. From the original rice
     # install, not tee: it prints nothing, so no >/dev/null swallows --dry-run's "would run" line
     echo 'KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"' | run sudo install -m 644 /dev/stdin /etc/udev/rules.d/70-glyph-uinput.rules
     if id -nG "$USER" | grep -qw input; then
