@@ -1,6 +1,6 @@
 #!/bin/sh
-# Re-assert the ML4W workspace-switch animation after the glyph shell's
-# post-reload re-apply (Theme.workspaces() -> speed 5 / standard / wsAnim).
+# Re-assert the ML4W workspace-switch animation after the glyph shell's post-reload re-apply
+# (Theme.workspaces() -> speed 5 / standard / wsAnim).
 # hyprctl eval sends no configreloaded, so the shell does not re-stomp after this.
 sleep 3
 if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then

@@ -91,6 +91,10 @@ ShellRoot {
         Theme.apps(); // rice start puts the links back on term/ — the color has to return; waits for the login to settle
         Rules.night();
         Rules.idle();
+        // a shell reload (the Settings → Reload button, a restart) lays glyph's border/animation on hypr
+        // without a hypr config load — ws-anim.sh only runs from user.lua then, so nothing re-asserts the
+        // layer above it. Run it here too; on a config reload it runs twice, the values are the same
+        Quickshell.execDetached(["sh", "-c", 'f="$HOME/.config/hypr/ws-anim.sh"; [ -f "$f" ] && exec "$f"']);
     }
     // what lives in the hypr config. It reloads it by itself: any hypr file saved (the links are live — both git pull and a branch
     // switch), hyprctl reload — and it returns the variables.lua defaults: demonshot borders, monitor, input, animations. We lay
